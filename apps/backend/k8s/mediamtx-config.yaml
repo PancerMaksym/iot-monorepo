@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mediamtx-config
+data:
+  mediamtx.yml: |
+    rtmpAddress: :1935
+    rtspAddress: :8554
+    hlsAddress: :8888
+
+    hls: yes
+    hlsSegmentDuration: 4s
+    hlsSegmentCount: 900
+
+    record: yes
+    recordPath: /recordings/%path/%Y-%m-%d_%H-%M-%S
+
+    paths:
+      "~^live/.+$":
+        source: publisher
+
+        runOnReady: >-
+          wget -qO- --header='Content-Type: application/json'
+          --post-data='{"path":"${MTX_PATH}"}'
+          http://db-service:3000/stream/start
+
+        runOnNotReady: >-
+          wget -qO- --header='Content-Type: application/json'
+          --post-data='{"path":"${MTX_PATH}"}'
+          http://db-service:3000/stream/complete

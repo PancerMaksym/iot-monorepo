@@ -1,0 +1,50 @@
+services:
+  auth:
+    build:
+      context: .
+      dockerfile: docker/auth.Dockerfile
+    image: pantsyrmaksym/iot-platform-auth:latest
+    ports:
+      - "3001:3000"
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: pantsyrmaksym/iot-platform-api:latest
+    ports:
+      - "3002:3000"
+
+  ml:
+    build:
+      context: .
+      dockerfile: docker/ml.Dockerfile
+    image: pantsyrmaksym/iot-platform-ml:latest
+    ports:
+      - "3003:3000"
+
+  db:
+    build:
+      context: .
+      dockerfile: docker/db.Dockerfile
+    image: pantsyrmaksym/iot-platform-db:latest
+    ports:
+      - "3004:3000"
+
+  tcp:
+    build:
+      context: .
+      dockerfile: docker/tcp.Dockerfile
+    image: pantsyrmaksym/iot-platform-tcp:latest
+    ports:
+      - "3005:3000"
+
+  mediamtx:
+    build:
+      context: .
+      dockerfile: docker/mediamtx.Dockerfile
+    image: pantsyrmaksym/iot-platform-mediamtx:latest
+    ports:
+      - "1935:1935"
+      - "8888:8888"
+      - "8554:8554"

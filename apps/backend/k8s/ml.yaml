@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-deployment
+spec:
+  selector:
+    matchLabels:
+      app: iot-ml
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: iot-ml
+    spec:
+      containers:
+      - name: nest-ml
+        image: pantsyrmaksym/iot-platform-ml:latest
+        imagePullPolicy: Always
+
+        ports:
+        - containerPort: 3000
+          name: http-web-ml
+
+        volumeMounts:
+        - name: anomaly-storage
+          mountPath: /anomalies
+      volumes:
+      - name: anomaly-storage
+        persistentVolumeClaim:
+          claimName: anomaly-pv-claim
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ml-service
+spec:
+  type: ClusterIP
+  selector:
+    app: iot-ml
+  ports:
+    - port: 3000
+      name: ml-service-port
+      targetPort: http-web-ml

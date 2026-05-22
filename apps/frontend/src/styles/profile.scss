@@ -1,0 +1,84 @@
+.profile_page {
+  background-color: #cecece;
+  margin: 1rem 0;
+
+  .buttons {
+    display: flex;
+    flex-direction: row;
+    justify-items: stretch;
+    height: 4rem;
+    width: 100%;
+
+    button {
+      width: 100%;
+      border-width: 0px;
+      padding: 0;
+      display: block;
+      font-size: 16px;
+
+      &.active {
+        background-color: #cecece;
+      }
+
+      &:not(.active) {
+        cursor: pointer;
+      }
+    }
+  }
+
+  .stream_main,
+  .anomaly_main {
+    padding: 1.75rem;
+
+    .array {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .key_el {
+      position: relative;
+      z-index: 2;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -1px 10%;
+        background: rgb(129, 129, 129);
+        border-radius: inherit;
+        z-index: -1;
+      }
+      &:first-child {
+        &::before {
+          inset: 0px 10% -1px 10%;
+        }
+      }
+			&:last-child {
+        &::before {
+          inset: -1px 10% 0 10%;
+        }
+      }
+
+			.key_inner{
+        background: #cecece;
+				padding: 1rem;
+			}
+
+
+      .key_pair {
+        display: flex;
+        background: #cecece;
+        flex-direction: row;
+        gap: 0.5rem;
+
+        .css-1gulhci-MuiButton-endIcon {
+          margin: 0;
+        }
+        .css-1blvszr-MuiButtonBase-root-MuiButton-root {
+          min-width: 0;
+          border: none;
+        }
+      }
+    }
+  }
+}

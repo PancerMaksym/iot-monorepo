@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: iot-db
+  template:
+    metadata:
+      labels:
+        app: iot-db
+    spec:
+      containers:
+      - name: nest-db
+        image: pantsyrmaksym/iot-platform-db:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 3000
+        env:
+        - name: DB_HOST
+          value: postgres
+
+        - name: DB_PORT
+          value: "5432"
+
+        - name: DB_NAME
+          value: mydb
+
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: POSTGRES_USER
+
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: POSTGRES_PASSWORD
+
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: JWT_SECRET
+        - name: MAIL_USER
+          valueFrom:
+              secretKeyRef:
+                name: db-secret
+                key: MAIL_USER
+
+        - name: MAIL_PASS
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: MAIL_PASS
+        resources:
+          requests:
+            cpu: 100m
+            memory: 100Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db-service
+spec:
+  type: ClusterIP
+  selector:
+    app: iot-db
+  ports:
+  - port: 3000
+    targetPort: 3000
